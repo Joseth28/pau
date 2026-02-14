@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi blanquita 💛</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:"Georgia", serif;
+  overflow:hidden;
+  background:#fff8dc;
+
+  background-image: url("./foto.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 🌼 FONDO FLORES */
+body::before{
+  content:"🌼 🌻 🌼 🌻 🌼 🌻 🌼 🌻 🌼 🌻 🌼 🌻";
+  position:absolute;
+  font-size:70px;
+  opacity:0.15;
+  width:200%;
+  height:200%;
+  animation:moverFondo 35s linear infinite;
+}
+
+@keyframes moverFondo{
+  from{transform:translateY(0);}
+  to{transform:translateY(-50%);}
+}
+
+.container{
+  position:relative;
+  text-align:center;
+  z-index:2;
+  padding:15px;
+}
+
+/* ❤️ CORAZÓN */
+.heart{
+  font-size:180px;
+  cursor:pointer;
+  animation:latido 1s infinite;
+  user-select:none;
+  position:relative;
+}
+
+.heart span{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:20px;
+  font-weight:bold;
+  color:white;
+  text-shadow:0 2px 6px rgba(0,0,0,0.5);
+  text-align:center;
+  width:80%;
+}
+
+@keyframes latido{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+
+.abierta .heart{
+  display:none;
+}
+
+/* 💌 SOBRE */
+.sobre{
+  display:none;
+  position:relative;
+  width:260px;
+  height:180px;
+  background:#ff9bb3;
+  border-radius:8px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  margin:auto;
+}
+
+.tapa{
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  border-left:130px solid transparent;
+  border-right:130px solid transparent;
+  border-bottom:90px solid #ff6f91;
+  transform-origin:top;
+  transition:transform 0.8s ease;
+}
+
+.abierta .tapa{
+  transform:rotateX(180deg);
+}
+
+.abierta .sobre{
+  display:block;
+}
+
+/* 💌 CARTA */
+.carta{
+  display:none;
+  width:90%;
+  max-width:420px;
+  max-height:80vh;
+  overflow-y:auto;
+  background:linear-gradient(to bottom, #fffdf7, #fff5e6);
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  text-align:left;
+  line-height:1.6;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  animation:subir 1s ease forwards;
+  border:3px solid #ffd700;
+}
+
+@keyframes subir{
+  from{transform:translate(-50%,60%); opacity:0;}
+  to{transform:translate(-50%,-50%); opacity:1;}
+}
+
+.abierta .carta{
+  display:block;
+}
+
+.cerrar{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+h2{
+  text-align:center;
+  margin-top:0;
+  color:#d63384;
+  font-size:22px;
+}
+
+/* 💖 PALABRAS */
+.palabra{
+  position:absolute;
+  font-size:18px;
+  font-weight:bold;
+  color:#ff1493;
+  pointer-events:none;
+  white-space:nowrap;
+}
+
+/* 📱 RESPONSIVE EXTRA */
+@media (max-width:600px){
+  .heart{
+    font-size:120px;
+  }
+
+  .heart span{
+    font-size:16px;
+  }
+
+  h2{
+    font-size:18px;
+  }
+
+  .carta{
+    padding:20px;
+    line-height:1.5;
+  }
+
+  .palabra{
+    font-size:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+
+  <div class="heart" onclick="abrirTodo()">
+    ❤️
+    <span>PRESIÓNAME 💛</span>
+  </div>
+
+  <div class="sobre">
+    <div class="tapa"></div>
+  </div>
+
+  <div class="carta">
+    <div class="cerrar" onclick="cerrarCarta()">✖</div>
+    <h2>Para mi blanquita hermosa 🌼</h2>
+    <p>
+      Mi amor,
+      <br><br>
+      Hoy quiero escribirte algo que salga directo de mi corazón.
+      Cada momento contigo es especial y cada recuerdo juntos
+      se vuelve un pedacito de felicidad que guardo siempre.
+      <br><br>
+      Gracias por tu cariño, por tu paciencia y por cada sonrisa
+      que me regalas. Esta carta es solo una pequeña forma de decirte
+      cuánto te amo y lo importante que eres para mí.
+       <br><br>
+      Espero tener mas 14 de febrero contigo y que cada uno sea mejor
+      que el otro mi amor y aunque las cosas no vayan bien tengo fe de
+      que todo mejorara y cuando llegue quiero estar contigo gracias por 
+      tu amor mi blanquita.
+      <br><br>
+      te amo preciosa. ❤️
+    </p>
+  </div>
+
+</div>
+
+<audio id="musica" src="cancion.mp3"></audio>
+
+<script>
+
+const palabras = [
+  "Te amo 💛",
+  "Mi princesa 🌼",
+  "mi blanquita bella ☀️",
+  "te amouuuuuuuu 💕",
+  "te amo 1000000 💖"
+];
+
+function crearPalabras(){
+  palabras.forEach(texto => {
+
+    const span = document.createElement("span");
+    span.classList.add("palabra");
+    span.innerText = texto;
+
+    span.style.left = Math.random() * (window.innerWidth - 150) + "px";
+    span.style.top = Math.random() * (window.innerHeight - 50) + "px";
+
+    document.body.appendChild(span);
+
+    moverPalabra(span);
+  });
+}
+
+function moverPalabra(elemento){
+
+  let x = parseFloat(elemento.style.left);
+  let y = parseFloat(elemento.style.top);
+
+  let dx = (Math.random() - 0.5) * 3;
+  let dy = (Math.random() - 0.5) * 3;
+
+  function animar(){
+    x += dx;
+    y += dy;
+
+    if(x <= 0 || x >= window.innerWidth - 150){
+      dx *= -1;
+    }
+
+    if(y <= 0 || y >= window.innerHeight - 40){
+      dy *= -1;
+    }
+
+    elemento.style.left = x + "px";
+    elemento.style.top = y + "px";
+
+    requestAnimationFrame(animar);
+  }
+
+  animar();
+}
+
+function abrirTodo(){
+  crearPalabras();
+  document.getElementById("box").classList.add("abierta");
+  document.getElementById("musica").play();
+}
+
+function cerrarCarta(){
+  document.getElementById("box").classList.remove("abierta");
+  const musica = document.getElementById("musica");
+  musica.pause();
+  musica.currentTime = 0;
+}
+
+</script>
+
+</body>
+</html>
